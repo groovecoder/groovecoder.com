@@ -38,6 +38,6 @@ bundle exec jekyll build  # generates _site/
 
 - post.html still uses XHTML 1.0 Transitional
 - Legacy WordPress metadata in post frontmatter (wordpress_id, etc)
-- Google Analytics in post.html (UA-22568404-1)
+- Both base.html and post.html load Umami analytics (cloud.umami.is); there is no Google Analytics
 - Old zBench theme files preserved in /zbench
 - OpenAttribute plugin files in /openattribute-for-wordpress
