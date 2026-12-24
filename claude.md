@@ -1,19 +1,25 @@
 # groovecoder.com
 
-Luke Crouch's personal blog. Jekyll 4.3 static site on GitHub Pages.
+Luke Crouch's personal blog. Jekyll static site on classic GitHub Pages (Jekyll 3.10).
 
 ## Quick Start
 
 ```bash
-bundle install
-bundle exec jekyll serve  # http://localhost:4000
-bundle exec jekyll build  # generates _site/
+sh tool-bakeoff/build.sh  # offline Docker build into _site/
+python3 -m http.server 4000 --directory _site  # http://localhost:4000
 ```
+
+## Writing voice
+
+- Plain and natural, for readers without Luke's context or jargon.
+- Short sentences. Explain a term the first time it appears.
+- First person for Luke's opinions. Say what's uncertain or untested.
+- Never invent facts, quotes, sources or opinions.
 
 ## Structure
 
-- `_posts/` - 192 blog posts (2004-2017), many migrated from WordPress
-- `_layouts/` - base.html (modernized HTML5), post.html (legacy XHTML)
+- `_posts/` - Blog posts (2004 to now), many migrated from WordPress
+- `_layouts/` - base.html and post.html (both HTML5)
 - `_config.yml` - Jekyll config, 5 posts per page pagination
 - `index.html` - Home page with pagination
 - `uploads/` - Media assets organized by year
@@ -28,7 +34,6 @@ bundle exec jekyll build  # generates _site/
 
 ## Recent Changes
 
-- Created Gemfile with Jekyll 4.3, webrick, logger, jekyll-paginate
 - Modernized base.html layout (HTML5, responsive)
 - Cleaned WordPress frontmatter from posts
 - Updated _config.yml with full site settings
@@ -36,7 +41,6 @@ bundle exec jekyll build  # generates _site/
 
 ## Quirks
 
-- post.html still uses XHTML 1.0 Transitional
 - Legacy WordPress metadata in post frontmatter (wordpress_id, etc)
 - Both base.html and post.html load Umami analytics (cloud.umami.is); there is no Google Analytics
 - Old zBench theme files preserved in /zbench
