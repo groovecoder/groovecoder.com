@@ -1,0 +1,2 @@
+# Used only by build.sh. Repeats the exclude list from _config.yml and adds bake-off dependencies.
+exclude: [Gemfile, Gemfile.lock, README.md, .bundle, vendor, reviews, claude.md, CLAUDE.md, tool-bakeoff/build.sh, tool-bakeoff/RESULTS.md, tool-bakeoff/local.yml, tool-bakeoff/package.json, tool-bakeoff/package-lock.json, tool-bakeoff/node_modules]
