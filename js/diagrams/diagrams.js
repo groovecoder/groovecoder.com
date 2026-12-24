@@ -1,3 +1,4 @@
+// Pinned: Mermaid 13.0.0 and rough.js 4.6.6 (see scripts/package.json). This depends on how that Mermaid version draws.
 // Mermaid does the syntax and layout. rough.js redraws the shapes.
 import mermaid from 'mermaid';
 import rough from 'roughjs';

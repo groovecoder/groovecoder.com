@@ -1,0 +1,2 @@
+# Used only by preview.sh. Same excludes as _config.yml, except that private drafts in tool-bakeoff do get built.
+exclude: [Gemfile, Gemfile.lock, README.md, .bundle, vendor, reviews, claude.md, CLAUDE.md, scripts, tool-bakeoff/RESULTS.md]
