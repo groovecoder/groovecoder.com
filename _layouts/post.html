@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{{ page.title }} | groovecoder</title>
   <link rel="stylesheet" type="text/css" media="all" href="/zbench/style.css" />
+  {% include theme-head.html %}
   <script type='text/javascript' src='/js/jquery/jquery.js?ver=1.11.1'></script>
   <script type='text/javascript' src='/js/jquery/jquery-migrate.min.js?ver=1.2.1'></script>
   <link rel='canonical' href="https://groovecoder.com{{ page.url }}" />
@@ -13,6 +14,7 @@
 <body class="single single-post single-format-standard">
 <div id="nav">
   <div class="nav-inside">
+    {% include theme-pick.html %}
     <div id="menus">
       <ul id="menus-dt" class="menus-dt">
         <li class="menu-item menu-item-type-post_type menu-item-object-page"><a href="/about/" >About</a></li>

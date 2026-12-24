@@ -1,0 +1,29 @@
+<link rel="stylesheet" type="text/css" media="all" href="/zbench/theme.css" />
+  <script>
+    // Runs before the page paints, so a dark page never flashes light. No saved choice means match the OS.
+    (function () {
+      var os = window.matchMedia('(prefers-color-scheme: dark)');
+      function saved() {
+        try { var v = localStorage.getItem('theme'); return v === 'light' || v === 'dark' ? v : 'os'; } catch (e) { return 'os'; }
+      }
+      function apply(choice) {
+        document.documentElement.dataset.theme = choice === 'os' ? (os.matches ? 'dark' : 'light') : choice;
+      }
+      var choice = saved();
+      apply(choice);
+      function changed() { apply(choice); }
+      if (os.addEventListener) os.addEventListener('change', changed); else os.addListener(changed);
+      document.addEventListener('DOMContentLoaded', function () {
+        var pick = document.getElementById('theme-pick');
+        pick.value = choice;
+        pick.parentNode.hidden = false;
+        pick.addEventListener('change', function () {
+          choice = pick.value;
+          apply(choice);
+          try { if (choice === 'os') localStorage.removeItem('theme'); else localStorage.setItem('theme', choice); } catch (e) {}
+        });
+        // Keep other open tabs in step.
+        window.addEventListener('storage', function () { choice = saved(); pick.value = choice; apply(choice); });
+      });
+    })();
+  </script>

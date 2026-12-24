@@ -1,0 +1,75 @@
+/* Light, dark or match-OS theme. _includes/theme-head.html sets data-theme on <html>. */
+:root{color-scheme:light;}
+:root[data-theme="dark"]{color-scheme:dark;}
+
+/* picker in the nav bar */
+#theme{float:right;margin-right:15px;}
+#theme[hidden]{display:none;}
+#theme select{height:24px;padding:0 5px;font:12px Tahoma,Arial,Helvetica,sans-serif;color:#ddd;background:#333;border:1px solid #666;border-radius:4px;cursor:pointer;}
+#theme select:focus-visible{outline:2px solid #b9d36f;outline-offset:1px;}
+
+/* dark colors */
+[data-theme="dark"] body{background:#222;color:#ddd;}
+[data-theme="dark"] a,
+[data-theme="dark"] .entry a,
+[data-theme="dark"] span#comments-addcomment a,
+[data-theme="dark"] .commentlist li .vcard cite.fn a.url{color:#b9d36f;}
+[data-theme="dark"] a:hover,
+[data-theme="dark"] .entry a:hover{color:#fff;}
+[data-theme="dark"] hr{color:#444;background-color:#444;}
+
+[data-theme="dark"] #nav,
+[data-theme="dark"] #footer{background:#333;}
+[data-theme="dark"] #menus li a{background:#222;color:#ccc;}
+[data-theme="dark"] #menus li:hover > a{background:#111;color:#fff;}
+[data-theme="dark"] #menus ul.menus-m li{background:#222;color:#ddd;text-shadow:none;}
+[data-theme="dark"] #footer-inside,
+[data-theme="dark"] #footer-inside a,
+[data-theme="dark"] #footer-inside #back-to-top a{color:#bbb;}
+
+[data-theme="dark"] .site_title h1{text-shadow:1px 1px 1px #000;}
+[data-theme="dark"] .site_title h1 a,
+[data-theme="dark"] .site_title h2{color:#eee;}
+[data-theme="dark"] .site_title h2{text-shadow:none;}
+[data-theme="dark"] h2.title{color:#a9c4df;border-bottom-color:#333;text-shadow:0 1px 2px #000;}
+[data-theme="dark"] h2.title a{color:#a9c4df;}
+[data-theme="dark"] h2.title a:hover{color:#b9d36f;}
+
+[data-theme="dark"] .entry h1,[data-theme="dark"] .entry h2,[data-theme="dark"] .entry h3,
+[data-theme="dark"] .entry h4,[data-theme="dark"] .entry h5,[data-theme="dark"] .entry h6,
+[data-theme="dark"] .comment-text h1,[data-theme="dark"] .comment-text h2,[data-theme="dark"] .comment-text h3,
+[data-theme="dark"] .comment-text h4,[data-theme="dark"] .comment-text h5,[data-theme="dark"] .comment-text h6{color:#ccc;}
+/* Many old screenshots and charts are transparent with dark text. */
+[data-theme="dark"] .entry img{background:#fff;}
+[data-theme="dark"] .entry table,[data-theme="dark"] .comment-text table{background:#2a2a2a;border-color:#555;}
+[data-theme="dark"] .entry th,[data-theme="dark"] .entry td,
+[data-theme="dark"] .comment-text th,[data-theme="dark"] .comment-text td{border-color:#555;}
+[data-theme="dark"] .entry tr.even td,[data-theme="dark"] .comment-text tr.even td{background:#262626;}
+[data-theme="dark"] .entry th,[data-theme="dark"] .comment-text th{background:#383838;}
+[data-theme="dark"] .entry blockquote,[data-theme="dark"] .comment-text blockquote{color:#ccc;background:#2c2c2c;border-color:#444;}
+[data-theme="dark"] .entry pre,[data-theme="dark"] .comment-text pre{color:#ccc;background:#1a1a1a;border-color:#555;}
+[data-theme="dark"] .wp-caption{background:#2c2c2c;border-color:#444;}
+
+[data-theme="dark"] .post-info-top,[data-theme="dark"] .post-info-bottom,
+[data-theme="dark"] .post-info-top a,[data-theme="dark"] .post-info-bottom a{color:#aaa;}
+[data-theme="dark"] .post-info-top a:hover,[data-theme="dark"] .post-info-bottom a:hover{color:#b9d36f;}
+[data-theme="dark"] .post-info-top,[data-theme="dark"] .post-info-bottom,[data-theme="dark"] .post-page,
+[data-theme="dark"] #pagination,[data-theme="dark"] #nav-below,[data-theme="dark"] .navigation,
+[data-theme="dark"] .commentlist li .comment-author,[data-theme="dark"] .commentlist li .comment-text{border-color:#444;}
+[data-theme="dark"] .commentlist li span.comment-meta a{color:#aaa;}
+
+[data-theme="dark"] #sidebar-border{background:#2a2a2a;border-color:#555;}
+[data-theme="dark"] #sidebar{border-color:#333;}
+[data-theme="dark"] #sidebar a{color:#bbb;text-shadow:none;}
+[data-theme="dark"] #sidebar a:hover{color:#fff;}
+[data-theme="dark"] #sidebar h3,[data-theme="dark"] #sidebar h2{color:#a9c4df;border-bottom-color:#333;text-shadow:0 1px 2px #000;}
+[data-theme="dark"] #sidebar .widget div,[data-theme="dark"] #sidebar ul{border-top-color:#444;}
+/* The social icons are dark, so their pill stays light. */
+[data-theme="dark"] .rss_wrap{background-color:#ccc;border-color:#ccc;}
+[data-theme="dark"] #rss_wrap{border-color:#555;}
+
+/* A few old posts set their own pale background inline, so keep dark text there. */
+[data-theme="dark"] .entry [style*="background"],
+[data-theme="dark"] .entry [style*="background"] *{color:#333;}
+[data-theme="dark"] .entry [style*="background"] a{color:#4a630f;}
+[data-theme="dark"] .entry [style*="background"] pre{background:#fafafa;}
