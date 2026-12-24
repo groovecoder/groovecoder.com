@@ -1,0 +1,5 @@
+{% if content contains 'language-mermaid' %}<script type="importmap">
+{"imports": {"mermaid": "/js/diagrams/mermaid/mermaid.esm.min.mjs", "roughjs": "/js/diagrams/rough/rough.esm.js"}}
+  </script>
+  <script type="module" src="/js/diagrams/diagrams.js"></script>
+  <style>.mermaid-out svg { display: block; max-width: 100%; height: auto; margin: 10px auto; }</style>{% endif %}

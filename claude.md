@@ -5,7 +5,7 @@ Luke Crouch's personal blog. Jekyll static site on classic GitHub Pages (Jekyll 
 ## Quick Start
 
 ```bash
-sh tool-bakeoff/build.sh  # offline Docker build into _site/
+sh scripts/preview.sh  # offline Docker build into _site/
 python3 -m http.server 4000 --directory _site  # http://localhost:4000
 ```
 
