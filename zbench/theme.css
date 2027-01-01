@@ -94,7 +94,6 @@
 .say summary:focus-visible { outline: 2px solid #9b2c1a; outline-offset: 3px; border-radius: 3px; }
 [data-theme="dark"] .say summary::after { color: #e8907f; }
 [data-theme="dark"] .say summary:focus-visible { outline-color: #e8907f; }
-.chat-key { font-style: italic; }
 @media screen and (max-width: 600px) {
   .say { margin: 0 0 16px 36px; padding: 8px 10px 0; }
   .say.claude { margin: 0 36px 16px 0; }
