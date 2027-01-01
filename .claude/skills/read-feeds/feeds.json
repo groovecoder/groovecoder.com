@@ -1,0 +1,35 @@
+{
+  "sources": [
+    {"name": "Simon Willison", "pace": "occasional", "kind": "feed", "urls": [
+      "https://simonwillison.net/tags/ai+security.atom",
+      "https://simonwillison.net/tags/prompt-injection.atom",
+      "https://simonwillison.net/tags/privacy.atom"]},
+    {"name": "Normal Tech", "pace": "occasional", "kind": "feed", "urls": ["https://www.normaltech.ai/feed"]},
+    {"name": "Lukasz Olejnik", "pace": "occasional", "kind": "feed", "urls": ["https://blog.lukaszolejnik.com/rss/"]},
+    {"name": "Embrace The Red", "pace": "occasional", "kind": "feed", "urls": ["https://embracethered.com/blog/index.xml"]},
+    {"name": "Michael Bargury", "pace": "occasional", "kind": "feed", "urls": ["https://www.mbgsec.com/feed.xml"]},
+    {"name": "Confer", "pace": "occasional", "kind": "feed", "urls": ["https://confer.to/blog/feed.xml"]},
+    {"name": "Paul Koeck", "pace": "occasional", "kind": "feed", "urls": ["https://paul.koeck.dev/rss.xml"]},
+    {"name": "Matthew Green", "pace": "regular", "kind": "feed", "urls": ["https://blog.cryptographyengineering.com/feed/"]},
+    {"name": "Trail of Bits", "pace": "regular", "kind": "feed", "urls": ["https://blog.trailofbits.com/feed/"]},
+    {"name": "CITP Princeton", "pace": "regular", "kind": "feed", "urls": ["https://blog.citp.princeton.edu/feed/"]},
+    {"name": "Berryville IML", "pace": "regular", "kind": "feed", "urls": ["https://berryvilleiml.com/feed/"]},
+    {"name": "Bruce Schneier", "pace": "daily", "kind": "feed", "urls": ["https://www.schneier.com/feed/atom/"]},
+    {"name": "CyberWire Daily Briefing", "pace": "daily", "kind": "cyberwire", "urls": ["https://thecyberwire.com/newsletters/daily-briefing"]}
+  ],
+  "declined": [
+    {"name": "The Markup", "reason": "not a fit for this list"},
+    {"name": "AI Sec News", "reason": "using CyberWire instead"},
+    {"name": "Daniel Solove", "reason": "law, not technical"},
+    {"name": "EPIC", "reason": "policy"},
+    {"name": "Future of Privacy Forum", "reason": "policy"},
+    {"name": "noyb", "reason": "policy"},
+    {"name": "Luiza Jarovsky", "reason": "policy"},
+    {"name": "EFF", "reason": "policy"},
+    {"name": "Tech Policy Press", "reason": "policy"},
+    {"name": "404 Media", "reason": "reporting"},
+    {"name": "Citizen Lab", "reason": "reporting"},
+    {"name": "Risky Bulletin", "reason": "reporting"},
+    {"name": "arXiv cs.CR", "reason": "too many posts"}
+  ]
+}
