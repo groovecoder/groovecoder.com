@@ -14,16 +14,17 @@
       function changed() { apply(choice); }
       if (os.addEventListener) os.addEventListener('change', changed); else os.addListener(changed);
       document.addEventListener('DOMContentLoaded', function () {
-        var pick = document.getElementById('theme-pick');
-        pick.value = choice;
-        pick.parentNode.hidden = false;
-        pick.addEventListener('change', function () {
-          choice = pick.value;
+        var box = document.getElementById('theme');
+        function show() { box.querySelector('[value="' + choice + '"]').checked = true; }
+        show();
+        box.hidden = false;
+        box.addEventListener('change', function (e) {
+          choice = e.target.value;
           apply(choice);
           try { if (choice === 'os') localStorage.removeItem('theme'); else localStorage.setItem('theme', choice); } catch (e) {}
         });
         // Keep other open tabs in step.
-        window.addEventListener('storage', function () { choice = saved(); pick.value = choice; apply(choice); });
+        window.addEventListener('storage', function () { choice = saved(); show(); apply(choice); });
       });
     })();
   </script>

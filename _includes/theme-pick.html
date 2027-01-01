@@ -1,7 +1,6 @@
-<div id="theme" hidden>
-      <select id="theme-pick" aria-label="Color theme" autocomplete="off">
-        <option value="os">Match OS</option>
-        <option value="light">Light</option>
-        <option value="dark">Dark</option>
-      </select>
-    </div>
+<fieldset id="theme" hidden>
+      <legend>Color theme</legend>
+      <label title="Light"><input type="radio" name="theme" value="light" aria-label="Light" autocomplete="off" /><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" /><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" /></svg></label>
+      <label title="Match my device"><input type="radio" name="theme" value="os" aria-label="Match my device" autocomplete="off" /><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path class="fill" d="M12 3.5a8.5 8.5 0 0 1 0 17z" /></svg></label>
+      <label title="Dark"><input type="radio" name="theme" value="dark" aria-label="Dark" autocomplete="off" /><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" /></svg></label>
+    </fieldset>

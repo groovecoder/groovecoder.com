@@ -3,10 +3,16 @@
 :root[data-theme="dark"]{color-scheme:dark;}
 
 /* picker in the nav bar */
-#theme{float:right;margin-right:15px;}
+/* The bar behind it is dark in both themes, so the switch has one set of colors. */
+#theme{float:right;display:flex;margin-right:15px;padding:2px;background:#2b2b2b;border:1px solid #666;border-radius:14px;}
 #theme[hidden]{display:none;}
-#theme select{height:24px;padding:0 5px;font:12px Tahoma,Arial,Helvetica,sans-serif;color:#ddd;background:#333;border:1px solid #666;border-radius:4px;cursor:pointer;}
-#theme select:focus-visible{outline:2px solid #b9d36f;outline-offset:1px;}
+#theme legend,#theme input{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+#theme label{position:relative;display:block;padding:3px 8px;color:#bbb;border-radius:11px;cursor:pointer;}
+#theme label:hover{color:#fff;}
+#theme label:has(:checked){color:#222;background:#ddd;}
+#theme label:has(:focus-visible){outline:2px solid #b9d36f;outline-offset:1px;}
+#theme svg{display:block;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+#theme .fill{fill:currentColor;}
 
 /* dark colors */
 [data-theme="dark"] body{background:#222;color:#ddd;}
