@@ -10,8 +10,6 @@ tags:
 - ai
 ---
 
-{% include about-me.html %}
-
 <div class="say luke" markdown="1">
 
 A Legal Services Corporation study found low-income Americans [don't get enough help for 92% of their legal problems](https://justicegap.lsc.gov/resource/executive-summary/). Can AI help them?

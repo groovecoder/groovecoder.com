@@ -101,25 +101,29 @@
   .say.claude::after { right: -36px; }
 }
 
-/* One centered column, no sidebar */
+/* Text on the left and a sidebar on the right. The sidebar holds the about box, and diagrams on posts that have them.
+   Narrow screens get one column with no sidebar. */
 #header, #wrapper, #footer-inside { box-sizing: border-box; width: auto; max-width: 670px; margin-left: auto; margin-right: auto; padding-left: 15px; padding-right: 15px; }
 #content { float: none; width: auto; }
 #footer-inside { padding-left: 25px; }
 @media screen and (min-width: 1001px) {
-  .nav-inside { box-sizing: border-box; max-width: 670px; padding: 0 15px; }
+  #header, #wrapper, #footer-inside, .nav-inside { box-sizing: border-box; max-width: 1110px; }
+  .nav-inside { padding: 0 15px; }
   #footer-inside #back-to-top { right: 25px; }
-}
+  /* overflow: hidden on any of these would stop a diagram from sticking */
+  #wrapper, #content, #content > .post > .entry { display: flow-root; overflow: visible; }
+  #content > .post { --text: min(620px, 100% - 420px); }
+  #content > .post > .entry > :not(.beside, .story, .about-me), #content > .post > .discuss { max-width: var(--text); }
+  #content > .post > .entry > .say { box-sizing: border-box; max-width: calc(var(--text) - 76px); }
 
-/* Text with its diagram beside it. Wrap both in <div class="beside" markdown="1">. Narrow screens and the home page just stack them. */
-@media screen and (min-width: 1001px) {
-  body:has(#content > .post > .entry > :is(.beside, .story)) :is(.nav-inside, #header, #wrapper, #footer-inside) { max-width: 1110px; }
-  /* overflow: hidden on any of these would stop the diagram from sticking */
-  body:has(#content > .post > .entry > :is(.beside, .story)) :is(#wrapper, #content, .entry) { overflow: visible; }
-  body:has(#content > .post > .entry > :is(.beside, .story)) #wrapper { display: flow-root; }
-  /* Text keeps the same width with or without a diagram next to it */
-  body:has(#content > .post > .entry > :is(.beside, .story)) .entry { --text: min(620px, 100% - 328px); }
-  body:has(#content > .post > .entry > :is(.beside, .story)) .entry > :not(.beside, .story) { max-width: var(--text); }
-  body:has(#content > .post > .entry > :is(.beside, .story)) .entry > .say { box-sizing: border-box; max-width: calc(var(--text) - 76px); }
+  /* The about box. The layouts put one at the top; {% include about-me.html %} adds another further down a post.
+     Old posts have images and headings that clear floats, so the box only floats when a diagram has to start below it. */
+  #content > .post > .entry { position: relative; min-height: 370px; overflow-wrap: break-word; }
+  #content > .post > .entry > .about-me { display: block; position: absolute; right: calc((100% - var(--text) - 326px) / 2); box-sizing: border-box; width: 298px; margin-bottom: 20px; }
+  #content > .post > .entry:has(> :is(.beside, .story)) > .about-me { position: static; float: right; margin-right: calc((100% - var(--text) - 326px) / 2); }
+
+  /* Text with its diagram in the sidebar. Wrap both in <div class="beside" markdown="1">. Narrow screens and the home page just stack them. */
+  #content > .post > .entry > :is(.beside, .story) { clear: both; }
   /* The last row takes up any extra height, so a tall diagram doesn't spread the text out */
   #content > .post > .entry > .beside { display: grid; grid-template-columns: var(--text) minmax(0, 1fr); grid-template-rows: repeat(9, auto) 1fr; column-gap: 28px; margin-bottom: 18px; }
   #content > .post > .entry > .beside > * { grid-column: 1; }
@@ -127,17 +131,12 @@
   #content > .post > .entry > .beside > .mermaid-out svg { margin: 0 auto; max-height: calc(100vh - 40px); }
 
   /* One diagram for the whole post. js/diagrams/diagrams.js builds it when the post sets diagram_layout. */
-  body:has(#content > .post > .entry > .story) .entry { --text: min(620px, 100% - 420px); }
   .story { display: flex; align-items: flex-start; gap: 28px; }
   .story-text { flex: 0 0 var(--text); min-width: 0; }
   .story .beside > :is(.mermaid-out, .language-mermaid) { display: none; }
   .story > .story-panel { flex: 1; position: sticky; top: 20px; }
-
-  /* The about box goes in the diagram column, where there's no diagram. Add it with {% include about-me.html %}. */
-  #content > .post > .entry > .about-me { display: block; float: right; box-sizing: border-box; width: 298px; margin: 0 calc((100% - var(--text) - 326px) / 2) 20px 0; }
-  #content > .post > .entry > :is(.beside, .story) { clear: both; }
 }
-/* Hidden on narrow screens and the home page, where there's no side column */
+/* Hidden on narrow screens, where there's no sidebar */
 .about-me { display: none; padding: 10px 16px 0; background: #f2f2f2; border: 1px solid #ccc; }
 .entry .about-me h3 { margin: 0 0 12px; font-size: 16px; }
 .entry .about-me img { display: block; width: 200px; height: 200px; margin: 0 auto 12px; padding: 0; border: 0; }
