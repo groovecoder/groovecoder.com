@@ -29,7 +29,7 @@ python3 -m http.server 4000 --directory _site  # http://localhost:4000
 
 - **Branch**: gh-pages (main and deployment)
 - **URL**: https://groovecoder.com
-- **License**: Creative Commons BY-SA 4.0
+- **License**: Creative Commons BY-NC-SA 4.0
 - **Tagline**: "203 Non-Authoritative Information"
 
 ## Recent Changes

@@ -46,24 +46,7 @@
 {{ content }}
 
     </div><!-- END entry -->
-    <div class="add-info">
-          </div>
-    <div class="post-info-bottom">
-      {% for category in page.categories %}
-      <span class="post-info-category">
-          <a href="/category/{{ category }}" rel="category tag">{{ category }}</a>
-      </span>
-      <span class="post-info-tags"></span>
-      {% endfor %}
-    </div>
-    <div id="nav-below">
-      {% if page.previous %}
-      <div class="nav-previous"><a href="{{ page.previous.url }}" rel="prev"><span class="meta-nav">&larr;</span> {{ page.previous.title }}</a></div>
-      {% endif %}
-      {% if page.next %}
-      <div class="nav-next"><a href="{{ page.next.url }}" rel="prev">{{ page.next.title }} <span class="meta-nav">&rarr;</span></a></div>
-      {% endif %}
-    </div><!-- #nav-below -->         
+    {% include discuss.html %}
   </div><!-- END post -->
   <!-- You can start editing here. -->
 
@@ -86,18 +69,6 @@
     </div><!--content-->
 </div><!--wrapper-->
 <div class="clear"></div>
-<div id="footer">
-  <div id="footer-inside">
-    <p>
-    <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-sa/4.0/80x15.png" /></a>groovecoder     | Powered by <a href="https://zww.me/archives/25131">zBench</a>    </p>
-    <p>
-      <a href="https://github.com/groovecoder" rel="me">GitHub</a> |
-      <a href="https://www.linkedin.com/in/groovecoder/" rel="me">LinkedIn</a> |
-      <a href="https://speakerdeck.com/groovecoder/" rel="me">SpeakerDeck</a> |
-      <a href="https://x.com/groovecoder" rel="me">X</a>
-    </p>
-    <span id="back-to-top">&uarr; <a href="#" rel="nofollow" title="Back to top">Top</a></span>
-  </div>
-</div><!--footer-->
+{% include footer.html %}
 </body>
 </html>

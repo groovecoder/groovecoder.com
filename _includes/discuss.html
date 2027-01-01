@@ -1,0 +1,6 @@
+{% comment %}Links start a post that mentions Luke and includes this page. Unlisted pages link to his profiles instead, so their address isn't shared by accident.{% endcomment %}
+{% if page.unlisted %}{% assign x_link = "https://x.com/groovecoder" %}{% assign bsky_link = "https://bsky.app/profile/groovecoder.bsky.social" %}
+{% else %}{% capture page_link %}{{ site.url }}{{ page.url | remove: "index.html" }}{% endcapture %}
+{% capture x_text %}@groovecoder {{ page_link }}{% endcapture %}{% capture bsky_text %}@groovecoder.bsky.social {{ page_link }}{% endcapture %}
+{% capture x_link %}https://x.com/intent/post?text={{ x_text | url_encode }}{% endcapture %}{% capture bsky_link %}https://bsky.app/intent/compose?text={{ bsky_text | url_encode }}{% endcapture %}{% endif %}
+<p class="discuss">What do you think? Discuss it with me on <a href="{{ bsky_link }}">Bluesky</a> or <a href="{{ x_link }}">X</a>.</p>
