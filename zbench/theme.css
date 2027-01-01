@@ -58,18 +58,101 @@
 [data-theme="dark"] .commentlist li .comment-author,[data-theme="dark"] .commentlist li .comment-text{border-color:#444;}
 [data-theme="dark"] .commentlist li span.comment-meta a{color:#aaa;}
 
-[data-theme="dark"] #sidebar-border{background:#2a2a2a;border-color:#555;}
-[data-theme="dark"] #sidebar{border-color:#333;}
-[data-theme="dark"] #sidebar a{color:#bbb;text-shadow:none;}
-[data-theme="dark"] #sidebar a:hover{color:#fff;}
-[data-theme="dark"] #sidebar h3,[data-theme="dark"] #sidebar h2{color:#a9c4df;border-bottom-color:#333;text-shadow:0 1px 2px #000;}
-[data-theme="dark"] #sidebar .widget div,[data-theme="dark"] #sidebar ul{border-top-color:#444;}
-/* The social icons are dark, so their pill stays light. */
-[data-theme="dark"] .rss_wrap{background-color:#ccc;border-color:#ccc;}
-[data-theme="dark"] #rss_wrap{border-color:#555;}
 
 /* A few old posts set their own pale background inline, so keep dark text there. */
 [data-theme="dark"] .entry [style*="background"],
 [data-theme="dark"] .entry [style*="background"] *{color:#333;}
 [data-theme="dark"] .entry [style*="background"] a{color:#4a630f;}
 [data-theme="dark"] .entry [style*="background"] pre{background:#fafafa;}
+
+/* Diagrams drawn by js/diagrams/diagrams.js */
+.mermaid-out svg { display: block; max-width: 100%; height: auto; margin: 10px auto; }
+
+/* Draft-only labels showing whose idea each part is */
+.idea { font: 11px/1.4 Tahoma, sans-serif; padding: 0 4px; border: 1px solid; border-radius: 3px; white-space: nowrap; }
+.idea-luke { color: #4a630f; background: #e6eccf; }
+.idea-source { color: #333; background: #fff; }
+.idea-claude { color: #9b2c1a; background: #f6dcd6; }
+
+/* Chat-style posts. Wrap parts of a post in <div class="say luke" markdown="1">. For Claude, put <details markdown="1"> with a one-sentence <summary> inside <div class="say claude" markdown="1">. */
+.say { --say-bg: #f1f5e3; --say-line: #cbd6a4; --dg-page: var(--say-bg); position: relative; margin: 0 24px 18px 52px; padding: 10px 14px 0; background: var(--say-bg); border: 1px solid var(--say-line); border-radius: 4px 14px 14px 14px; }
+.say.claude { --say-bg: #fbf2ee; --say-line: #e6c8bd; margin: 0 52px 18px 24px; border-radius: 14px 4px 14px 14px; }
+[data-theme="dark"] .say { --say-bg: #293020; --say-line: #4d5a33; }
+[data-theme="dark"] .say.claude { --say-bg: #312724; --say-line: #60463d; }
+.say::before { content: "Luke"; display: block; margin-bottom: 4px; font: bold 12px/1.4 Tahoma, sans-serif; opacity: .75; }
+.say.claude::before { content: "Claude"; text-align: right; }
+.say::after { content: ""; position: absolute; top: 0; left: -52px; width: 40px; height: 40px; border-radius: 50%; background: #ccc url("https://www.gravatar.com/avatar/ec25d046746de3be33779256f6957d8f?size=80") center / cover; }
+.say.claude::after { left: auto; right: -52px; background: url("claude-avatar.svg") center / cover; }
+.entry .say p, .entry .say ul { margin-bottom: 14px; }
+.entry .say table { display: block; width: fit-content; max-width: 100%; overflow-x: auto; margin-bottom: 14px; }
+/* Claude's bubbles show one sentence. The rest opens on request. */
+.say summary { margin-bottom: 10px; line-height: 22px; cursor: pointer; list-style: none; }
+.say summary::-webkit-details-marker { display: none; }
+.say summary::after { content: "More detail \25BE"; margin-left: 6px; font-size: 12px; color: #9b2c1a; white-space: nowrap; }
+.say details[open] > summary::after { content: "Less \25B4"; }
+.say summary:hover::after { text-decoration: underline; }
+.say summary:focus-visible { outline: 2px solid #9b2c1a; outline-offset: 3px; border-radius: 3px; }
+[data-theme="dark"] .say summary::after { color: #e8907f; }
+[data-theme="dark"] .say summary:focus-visible { outline-color: #e8907f; }
+.chat-key { font-style: italic; }
+@media screen and (max-width: 600px) {
+  .say { margin: 0 0 16px 36px; padding: 8px 10px 0; }
+  .say.claude { margin: 0 36px 16px 0; }
+  .say::after { left: -36px; width: 28px; height: 28px; }
+  .say.claude::after { right: -36px; }
+}
+
+/* One centered column, no sidebar */
+#header, #wrapper, #footer-inside { box-sizing: border-box; width: auto; max-width: 670px; margin-left: auto; margin-right: auto; padding-left: 15px; padding-right: 15px; }
+#content { float: none; width: auto; }
+#footer-inside { padding-left: 25px; }
+@media screen and (min-width: 1001px) {
+  .nav-inside { box-sizing: border-box; max-width: 670px; padding: 0 15px; }
+  #footer-inside #back-to-top { right: 25px; }
+}
+
+/* Text with its diagram beside it. Wrap both in <div class="beside" markdown="1">. Narrow screens and the home page just stack them. */
+@media screen and (min-width: 1001px) {
+  body:has(#content > .post > .entry > :is(.beside, .story)) :is(.nav-inside, #header, #wrapper, #footer-inside) { max-width: 1110px; }
+  /* overflow: hidden on any of these would stop the diagram from sticking */
+  body:has(#content > .post > .entry > :is(.beside, .story)) :is(#wrapper, #content, .entry) { overflow: visible; }
+  body:has(#content > .post > .entry > :is(.beside, .story)) #wrapper { display: flow-root; }
+  /* Text keeps the same width with or without a diagram next to it */
+  body:has(#content > .post > .entry > :is(.beside, .story)) .entry { --text: min(620px, 100% - 328px); }
+  body:has(#content > .post > .entry > :is(.beside, .story)) .entry > :not(.beside, .story) { max-width: var(--text); }
+  body:has(#content > .post > .entry > :is(.beside, .story)) .entry > .say { box-sizing: border-box; max-width: calc(var(--text) - 76px); }
+  /* The last row takes up any extra height, so a tall diagram doesn't spread the text out */
+  #content > .post > .entry > .beside { display: grid; grid-template-columns: var(--text) minmax(0, 1fr); grid-template-rows: repeat(9, auto) 1fr; column-gap: 28px; margin-bottom: 18px; }
+  #content > .post > .entry > .beside > * { grid-column: 1; }
+  #content > .post > .entry > .beside > :is(.mermaid-out, .language-mermaid) { grid-column: 2; grid-row: 1 / -1; align-self: start; position: sticky; top: 20px; }
+  #content > .post > .entry > .beside > .mermaid-out svg { margin: 0 auto; max-height: calc(100vh - 40px); }
+
+  /* One diagram for the whole post. js/diagrams/diagrams.js builds it when the post sets diagram_layout. */
+  body:has(#content > .post > .entry > .story) .entry { --text: min(620px, 100% - 420px); }
+  .story { display: flex; align-items: flex-start; gap: 28px; }
+  .story-text { flex: 0 0 var(--text); min-width: 0; }
+  .story .beside > :is(.mermaid-out, .language-mermaid) { display: none; }
+  .story > .story-panel { flex: 1; position: sticky; top: 20px; }
+
+  /* The about box goes in the diagram column, where there's no diagram. Add it with {% include about-me.html %}. */
+  #content > .post > .entry > .about-me { display: block; float: right; box-sizing: border-box; width: 298px; margin: 0 calc((100% - var(--text) - 326px) / 2) 20px 0; }
+  #content > .post > .entry > :is(.beside, .story) { clear: both; }
+}
+/* Hidden on narrow screens and the home page, where there's no side column */
+.about-me { display: none; padding: 10px 16px 0; background: #f2f2f2; border: 1px solid #ccc; }
+.entry .about-me h3 { margin: 0 0 12px; font-size: 16px; }
+.entry .about-me img { display: block; width: 200px; height: 200px; margin: 0 auto 12px; padding: 0; border: 0; }
+.entry .about-me p { margin-bottom: 14px; }
+[data-theme="dark"] .about-me { background: #2a2a2a; border-color: #555; }
+@media screen and (max-width: 1000.98px) { .story-panel { display: none; } }
+.story-panel svg { max-height: calc(100vh - 40px); }
+.fixed-diagram svg { display: block; width: 100%; font: 14px Tahoma, Arial, sans-serif; }
+.fixed-diagram text { fill: var(--dg-ink); }
+.fixed-diagram .edge text { paint-order: stroke; stroke: var(--dg-page); stroke-width: 6px; stroke-linejoin: round; }
+.fixed-diagram .part { opacity: 0; transition: opacity .4s; }
+.fixed-diagram .part.on { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .fixed-diagram .part { transition: none; } }
+.mermaid-out.fixed-diagram svg { max-width: 448px; }
+
+/* Code inside a chat bubble: blend in with the bubble, and scroll sideways if it's too wide. */
+.entry .say pre,[data-theme="dark"] .entry .say pre{width:auto;margin:0 0 16px;padding:10px 12px;color:inherit;background:rgba(128,128,128,.12);border:0;border-radius:6px;font:11.5px/1.5 ui-monospace,Menlo,Consolas,monospace;}

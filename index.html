@@ -3,7 +3,7 @@ title: Home
 layout: base
 ---
   {% for post in paginator.posts %}
-  <div id="post-{{ post.id }}" class="post post-{{ post.id }} type-post status-publish format-standard hentry">
+  <div id="post-{{ post.id }}" class="post post-{{ post.id }} type-post status-publish format-standard hentry"{% if post.diagram_layout %} data-diagram-layout="{{ post.diagram_layout }}"{% endif %}>
     <h2 class="title">
       <a title="{{ post.title }}" href="{{ post.url }}">{{ post.title }}</a>
     </h2>

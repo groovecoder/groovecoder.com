@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{{ page.title }} | groovecoder</title>
   <link rel="stylesheet" type="text/css" media="all" href="/zbench/style.css" />
+  {% if page.unlisted %}<meta name="robots" content="noindex" />{% endif %}
   {% include theme-head.html %}
   {% include diagrams.html %}
   <script type='text/javascript' src='/js/jquery/jquery.js?ver=1.11.1'></script>
@@ -18,6 +19,7 @@
     {% include theme-pick.html %}
     <div id="menus">
       <ul id="menus-dt" class="menus-dt">
+        <li class="menu-item menu-item-type-post_type menu-item-object-page"><a href="/" >Home</a></li>
         <li class="menu-item menu-item-type-post_type menu-item-object-page"><a href="/about/" >About</a></li>
 <li class="menu-item menu-item-type-post_type menu-item-object-page"><a href="/consulting/" >Consulting</a></li>
 <li class="menu-item menu-item-type-post_type menu-item-object-page"><a href="https://speakerdeck.com/groovecoder/" >Presentations</a></li>
@@ -37,7 +39,7 @@
   </div>
 <div id="wrapper">
 <div id="content">
-  <div class="post-1223 post type-post status-publish format-standard hentry category-mdn post-single" id="post-1223"><!-- post div -->
+  <div class="post-1223 post type-post status-publish format-standard hentry category-mdn post-single" id="post-1223"{% if page.diagram_layout %} data-diagram-layout="{{ page.diagram_layout }}"{% endif %}><!-- post div -->
   <h2 class="title">{{ page.title }}</h2>
     <div class="post-info-top">
       <span class="post-info-date">
@@ -88,34 +90,18 @@
         {% endfor %}
     </ol>
     </div><!--content-->
-<div id="sidebar-border">
-  <div id="rss_border">
-    <div class="rss_border">
-      <div id="rss_wrap">
-        <div class="rss_wrap">
-                    <a class="twitter" href="https://x.com/groovecoder" rel="author" title="Follow me on twitter.">Follow me on twitter.</a>
-                              <a style="background:url(https://github.com/favicon.ico) no-repeat 0 0; background-size: contain;" href="https://github.com/groovecoder" title="GitHub" rel="bookmark">GitHub</a>
-                              <a style="background:url(/uploads/In-2C-14px.png) no-repeat 3px 3px;" href="https://www.linkedin.com/in/groovecoder/" title="LinkedIn" rel="bookmark">LinkedIn</a>
-                              <a style="background:url(https://d1eu30co0ohy4w.cloudfront.net/assets/mark-f4be6df1e05965cac9f98e664a6c35f5ffdd0207385d07464a9214d6cdf76082.svg) no-repeat 0 3px; background-size: contain;" href="https://speakerdeck.com/groovecoder/" title="SpeakerDeck" rel="bookmark">SpeakerDeck</a>
-                  </div>
-      </div>
-    </div>
-  </div>
-  <div id="sidebar">
-
-<div id="text-6" class="widget widget_text"><h3 class="widgettitle">About</h3>      
-    <p><img src="https://www.gravatar.com/avatar/ec25d046746de3be33779256f6957d8f?size=200" width="200" height="200" /></p>
-    <div class="textwidget">
-        Engineer for <a href="https://www.mozilla.org">Mozilla</a> working on Privacy &amp; Security; husband & dad; home-brewer; soccer fan. [<a href="/about">more</a>]</div>
-    </div>
-  </div><!-- end: #sidebar -->
-</div><!-- end: #sidebar-border -->
 </div><!--wrapper-->
 <div class="clear"></div>
 <div id="footer">
   <div id="footer-inside">
     <p>
     <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-sa/4.0/80x15.png" /></a>groovecoder     | Powered by <a href="https://zww.me/archives/25131">zBench</a>    </p>
+    <p>
+      <a href="https://github.com/groovecoder" rel="me">GitHub</a> |
+      <a href="https://www.linkedin.com/in/groovecoder/" rel="me">LinkedIn</a> |
+      <a href="https://speakerdeck.com/groovecoder/" rel="me">SpeakerDeck</a> |
+      <a href="https://x.com/groovecoder" rel="me">X</a>
+    </p>
     <span id="back-to-top">&uarr; <a href="#" rel="nofollow" title="Back to top">Top</a></span>
   </div>
 </div><!--footer-->
