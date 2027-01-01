@@ -51,8 +51,10 @@
 
 {{ content }}
 
+{% assign chat = false %}{% if content contains 'class="say ' %}{% assign chat = true %}{% endif %}
+{% if chat %}<div class="say luke">{% include discuss.html %}</div>{% endif %}
     </div><!-- END entry -->
-    {% include discuss.html %}
+    {% unless chat %}{% include discuss.html %}{% endunless %}
   </div><!-- END post -->
   <!-- You can start editing here. -->
 

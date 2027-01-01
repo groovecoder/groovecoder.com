@@ -156,8 +156,9 @@
 /* Code inside a chat bubble: blend in with the bubble, and scroll sideways if it's too wide. */
 .entry .say pre,[data-theme="dark"] .entry .say pre{width:auto;margin:0 0 16px;padding:10px 12px;color:inherit;background:rgba(128,128,128,.12);border:0;border-radius:6px;font:11.5px/1.5 ui-monospace,Menlo,Consolas,monospace;}
 
-/* Invitation to discuss, under the content of every page */
+/* Invitation to discuss, under the content of every page. Chat-style posts put it in a last Luke bubble. */
 .discuss { clear: both; margin: 8px 0 20px; padding: 12px 10px; font-size: 14px; line-height: 22px; border-top: 1px solid #ddd; }
 .discuss a { color: #4a630f; text-decoration: underline; }
+.entry .say .discuss { clear: none; margin: 0 0 14px; padding: 0; border: 0; }
 [data-theme="dark"] .discuss { border-color: #444; }
 [data-theme="dark"] .discuss a { color: #b9d36f; }
