@@ -27,7 +27,7 @@ Start steps 1 to 3 together; they don't depend on each other.
    - **Post ideas**: one or two connections between items that Luke could write about. Label these as Claude's ideas.
 5. Run `feeds.py mark` so the next briefing starts after this one. Then ask Luke which feed changes to make.
 
-If Luke picks something to write about, use the `growing-diagram-post` skill, or draft a plain post if he prefers.
+If Luke picks something to write about, use the `growing-diagram-post` skill in the same session, so the links and what you read carry over. Draft a plain post if he prefers.
 
 ## Changing the list
 
